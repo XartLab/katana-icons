@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.0] - 2026-12-31
+
+### Added
+
+- **Company objects as assets.** The 88 industry objects are now plain SVG files in `packages/static/svg/company/`. Each file is still by default and moves when its address ends in `#live`, also inside `<img>`. All 88 have a motion, and `preview/company.html` shows them together
+
 ## [0.10.0] - 2026-12-31
 
 ### Added

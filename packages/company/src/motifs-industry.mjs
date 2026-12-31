@@ -38,12 +38,12 @@ export default [
   {
     name: 'code', zh: '代码',
     main: { d: 'M 10 24 L 16.5 17.5 L 19.5 20.5 L 16 24 L 19.5 27.5 L 16.5 30.5 Z M 38 24 L 31.5 30.5 L 28.5 27.5 L 32 24 L 28.5 20.5 L 31.5 17.5 Z' },
-    accent: { d: 'M 25.5 13 L 29.5 13 L 22.5 35 L 18.5 35 Z' },
+    accent: { d: 'M 25.5 13 L 29.5 13 L 22.5 35 L 18.5 35 Z', motion: 'pulse', origin: [24, 24] },
   },
   {
     name: 'globe', zh: '地球',
     main: { d: 'M 9 24 A 15 15 0 1 1 39 24 A 15 15 0 1 1 9 24 Z' },
-    accent: { d: 'M 14 15.5 L 20 12 L 26 12.5 L 25 16 L 21 18 L 23 21 L 18.5 25.5 L 15 23.5 L 11.5 22 Z M 23 26 L 28.5 26 L 31 29.5 L 27 36 L 24 36 L 23.5 31 Z M 30 14.5 L 34 17 L 36.5 22 L 32 23 L 28.5 19.5 Z' },
+    accent: { d: 'M 14 15.5 L 20 12 L 26 12.5 L 25 16 L 21 18 L 23 21 L 18.5 25.5 L 15 23.5 L 11.5 22 Z M 23 26 L 28.5 26 L 31 29.5 L 27 36 L 24 36 L 23.5 31 Z M 30 14.5 L 34 17 L 36.5 22 L 32 23 L 28.5 19.5 Z', motion: 'drive', origin: [24, 24] },
   },
   {
     name: 'antenna', zh: '天线塔',
@@ -68,7 +68,7 @@ export default [
   {
     name: 'motor', zh: '电机',
     main: { d: 'M 11 19 L 14 16 L 29 16 L 32 19 L 32 32 L 29 32 L 32 36 L 12 36 L 14 32 L 11 29 Z M 14 20.5 H 29 V 23 H 14 Z M 14 26 H 29 V 28.5 H 14 Z' },
-    accent: { d: 'M 32 21.5 H 38 V 27 H 32 Z M 16 11 H 26 V 16 H 16 Z' },
+    accent: { d: 'M 32 21.5 H 38 V 27 H 32 Z M 16 11 H 26 V 16 H 16 Z', motion: 'drive', origin: [27, 19] },
   },
   {
     name: 'coil', zh: '变压器',
@@ -108,7 +108,7 @@ export default [
   {
     name: 'drop', zh: '油滴',
     main: { d: 'M 24 9 L 33 22.5 A 11 11 0 1 1 15 22.5 Z' },
-    accent: { d: 'M 16.5 28 H 21 A 4 4 0 0 0 25 32 V 36 A 8.5 8 0 0 1 16.5 28 Z' },
+    accent: { d: 'M 16.5 28 H 21 A 4 4 0 0 0 25 32 V 36 A 8.5 8 0 0 1 16.5 28 Z', motion: 'pulse', origin: [21, 32] },
   },
   {
     name: 'derrick', zh: '井架',
@@ -153,7 +153,7 @@ export default [
   {
     name: 'valve', zh: '阀门',
     main: { d: 'M 11.5 21.5 L 24 28 L 36.5 21.5 L 36.5 36 L 24 31 L 11.5 36 Z' },
-    accent: { d: 'M 15 11 L 33 11 L 33 15.5 L 26 15.5 L 26 29 L 22 29 L 22 15.5 L 15 15.5 Z' },
+    accent: { d: 'M 15 11 L 33 11 L 33 15.5 L 26 15.5 L 26 29 L 22 29 L 22 15.5 L 15 15.5 Z', motion: 'turn', origin: [24, 20] },
   },
   {
     name: 'nut', zh: '螺母',
@@ -193,12 +193,12 @@ export default [
   {
     name: 'train', zh: '火车',
     main: { d: 'M 13 13.5 L 17 9.5 L 31 9.5 L 35 13.5 L 35 31 L 32 33 L 16 33 L 13 31 Z M 16.5 14 H 31.5 V 22 H 16.5 Z' },
-    accent: { d: 'M 16.5 25.5 H 21 V 29.5 H 16.5 Z M 27 25.5 H 31.5 V 29.5 H 27 Z M 17 33 L 21.5 33 L 18 38 L 13.5 38 Z M 26.5 33 L 31 33 L 34.5 38 L 30 38 Z' },
+    accent: { d: 'M 16.5 25.5 H 21 V 29.5 H 16.5 Z M 27 25.5 H 31.5 V 29.5 H 27 Z M 17 33 L 21.5 33 L 18 38 L 13.5 38 Z M 26.5 33 L 31 33 L 34.5 38 L 30 38 Z', motion: 'blink', origin: [24, 32] },
   },
   {
     name: 'ship', zh: '轮船',
     main: { d: 'M 9.5 25 L 16 25 L 16 18 L 32 18 L 32 25 L 38.5 25 L 33 36.5 L 15 36.5 Z' },
-    accent: { d: 'M 20 10 H 28 V 18 H 20 Z M 19 21 H 29 V 24 H 19 Z' },
+    accent: { d: 'M 20 10 H 28 V 18 H 20 Z M 19 21 H 29 V 24 H 19 Z', motion: 'lift', origin: [24, 17] },
   },
   {
     name: 'plane', zh: '飞机',
@@ -223,17 +223,17 @@ export default [
   {
     name: 'bridge', zh: '桥',
     main: { d: 'M 9.5 28 L 14.5 28 L 14.5 12 L 19.5 12 L 19.5 28 L 28.5 28 L 28.5 12 L 33.5 12 L 33.5 28 L 38.5 28 L 38.5 33 L 33.5 33 L 33.5 37 L 28.5 37 L 28.5 33 L 19.5 33 L 19.5 37 L 14.5 37 L 14.5 33 L 9.5 33 Z' },
-    accent: { d: 'M 9.5 23 L 17 12 L 24 21.5 L 31 12 L 38.5 23 L 38.5 28 L 31 18 L 24 27 L 17 18 L 9.5 28 Z' },
+    accent: { d: 'M 9.5 23 L 17 12 L 24 21.5 L 31 12 L 38.5 23 L 38.5 28 L 31 18 L 24 27 L 17 18 L 9.5 28 Z', motion: 'grow', origin: [24, 28] },
   },
   {
     name: 'pipe', zh: '管道',
     main: { d: 'M 14 15 L 29 15 L 35 21 L 35 32 L 25 32 L 25 25 L 14 25 Z' },
-    accent: { d: 'M 10.5 13.5 H 14.5 V 26.5 H 10.5 Z M 23 32 H 36 V 36 H 23 Z' },
+    accent: { d: 'M 10.5 13.5 H 14.5 V 26.5 H 10.5 Z M 23 32 H 36 V 36 H 23 Z', motion: 'drive', origin: [23.5, 25] },
   },
   {
     name: 'recycle', zh: '回收',
     main: { d: 'M 36 25.5 L 39 31 L 37 34.5 L 27 34.5 L 27 38 L 20 31.5 L 27 25 L 27 28.5 L 31 28.5 Z M 17 34.5 L 11 34.5 L 9 30.5 L 14 22 L 11 20.5 L 20 17.5 L 22 26.5 L 19 25 L 17 28.5 Z' },
-    accent: { d: 'M 19 13.5 L 22 8 L 26 8.5 L 31 17 L 34 15 L 32 24.5 L 23 21.5 L 26 20 L 24 16.5 Z' },
+    accent: { d: 'M 19 13.5 L 22 8 L 26 8.5 L 31 17 L 34 15 L 32 24.5 L 23 21.5 L 26 20 L 24 16.5 Z', motion: 'pulse', origin: [26.5, 16.5] },
   },
   {
     name: 'radar', zh: '雷达',

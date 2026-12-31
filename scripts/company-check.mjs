@@ -65,7 +65,7 @@ for (const motif of motifs) {
     if (opens !== (piece.d.match(/Z/g) ?? []).length) bad('每个子路径都要 Z 闭合')
     try { all.push(...points(piece.d)) } catch (error) { bad(error.message) }
   }
-  if (motif.main.motion && motif.accent.motion) bad('只许一个部件动')
+  if (Boolean(motif.main.motion) === Boolean(motif.accent.motion)) bad('要有而且只有一个部件会动')
   if (subpaths > 9) bad(`子路径 ${subpaths} 个，最多 9`)
   const far = Math.max(...all.map(([x, y]) => Math.hypot(x - 24, y - 24)))
   if (far > 17.6) bad(`离圆心 ${far.toFixed(1)}，最多 17.5`)

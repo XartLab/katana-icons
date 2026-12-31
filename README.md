@@ -70,9 +70,10 @@ import { companyMark } from '@katana-icons/company'
 
 companyMark({ code: '600519', venue: 'XSHG', name: '贵州茅台', industry: '酒、饮料和精制茶制造业' })   // SVG string
 companyMark({ code: 'NVDA', venue: 'XNAS', industry: '半导体产品' }, { size: 40, animated: true })       // moves, also inside <img>
+companyMark({ code: '600519', industry: '酒' }, { animated: 'live' })   // still as mark.svg, moves as mark.svg#live
 ```
 
-`industry` takes the Chinese names of the CSRC and GICS classifications. With `COMPANY_CSS` on the page and `data-kti-hover` on a parent, the badge moves once on hover instead. The objects are original drawings of an industry; none of them traces or imitates a company's trademark. Rules in `docs/company.md`, check with `node scripts/company-check.mjs`.
+`industry` takes the Chinese names of the CSRC and GICS classifications. With `COMPANY_CSS` on the page and `data-kti-hover` on a parent, the badge moves once on hover instead. The 88 objects are also plain files in `packages/static/svg/company/` (`car.svg` is still, `car.svg#live` moves); see them all in `preview/company.html`. They are original drawings of an industry; none traces or imitates a company's trademark. Rules in `docs/company.md`, check with `node scripts/company-check.mjs`.
 
 ## Pixel effects
 
