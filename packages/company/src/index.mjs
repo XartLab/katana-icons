@@ -49,11 +49,11 @@ const GROUNDS = [
 ]
 
 /** 一枚标记用到的全部选择；画图和查重都看它。 */
-export function companyTraits({ code, venue = '', name = '', industry = '' }) {
+export function companyTraits({ code, venue = '', name = '', industry = '', motif }) {
   const h = hash(`${venue}:${code}`)
   const g = hash(`${code}#${venue}`)
   return {
-    motif: motifFor(industry, name, h),
+    motif: motif ?? motifFor(industry, name, h),
     hue: h % 360,
     tone: (h >>> 9) % 4,
     ground: g % GROUNDS.length,
@@ -90,6 +90,14 @@ export const COMPANY_CSS = Object.entries(COMPANY_MOTIONS)
   )
   .join('')
 
+/** 只在地址带 `#live` 时动：同一个文件，`mark.svg` 是静的，`mark.svg#live` 是动的，放进 <img> 也一样。 */
+function liveCss(motif) {
+  const name = motif.main.motion ?? motif.accent.motion
+  if (!name) return ''
+  const time = name === 'spin' ? '1.6s linear' : '.9s ease-in-out'
+  return `@keyframes ktc-${name}{${COMPANY_MOTIONS[name]}}#live:target [data-m]{animation:ktc-${name} ${time} infinite}`
+}
+
 const part = (piece, fill) => {
   if (!piece) return ''
   const [x, y] = piece.origin ?? [24, 24]
@@ -98,7 +106,7 @@ const part = (piece, fill) => {
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-/** 画成 SVG 字符串。`animated` 会带上循环动作（放进 <img> 里也会动）。 */
+/** 画成 SVG 字符串。`animated: true` 一直循环；`animated: 'live'` 平时不动，地址带 `#live` 才动。两种放进 <img> 都有效。 */
 export function companyMark(company, { size, animated = false, title } = {}) {
   const t = companyTraits(company)
   const tone = TONES[t.tone]
@@ -108,8 +116,8 @@ export function companyMark(company, { size, animated = false, title } = {}) {
   const label = title ? ` role="img" aria-label="${esc(title)}"` : ' aria-hidden="true"'
   // 同一页里 clipPath 的 id 不能撞，而形状都是同一个圆，撞了也一样；所以 id 固定。
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" class="ktc${animated ? ' ktc-on' : ''}" viewBox="0 0 48 48"${box}${label}>` +
-    (animated ? `<style>${COMPANY_CSS}</style>` : '') +
+    `<svg xmlns="http://www.w3.org/2000/svg"${animated === 'live' ? ' id="live"' : ''} class="ktc${animated === true ? ' ktc-on' : ''}" viewBox="0 0 48 48"${box}${label}>` +
+    (animated ? `<style>${animated === 'live' ? liveCss(motif) : COMPANY_CSS}</style>` : '') +
     `<clipPath id="ktc"><circle cx="24" cy="24" r="24"/></clipPath><g clip-path="url(#ktc)">` +
     `<path d="M0 0H48V48H0Z" fill="${oklch(...tone.ground, t.hue)}"/>${GROUNDS[t.ground](oklch(...tone.second, t.hue), t.shift)}` +
     part(motif.main, oklch(...tone.main, t.hue)) +

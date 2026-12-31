@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
-export type Company = { code: string; venue?: string; name?: string; industry?: string }
-/** SVG 字符串。`animated` 带循环动作，放进 <img> 也会动。 */
-export function companyMark(company: Company, options?: { size?: number; animated?: boolean; title?: string }): string
+/** 给了 `motif` 就用它，不按行业挑。 */
+export type Company = { code: string; venue?: string; name?: string; industry?: string; motif?: string }
+/** SVG 字符串。`animated` 一直循环；'live' 时地址带 #live 才动。放进 <img> 都有效。 */
+export function companyMark(company: Company, options?: { size?: number; animated?: boolean | 'live'; title?: string }): string
 export function companyTraits(company: Company): {
   motif: string
   hue: number
