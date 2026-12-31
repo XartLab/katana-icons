@@ -4,7 +4,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node scripts/company-check.mjs",
     "sheet": "node scripts/check.mjs --sheet out/sheet.html",
     "build": "node scripts/build.mjs"
   },

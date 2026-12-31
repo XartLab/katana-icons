@@ -61,6 +61,19 @@ import '@katana-icons/react/trading.css'
 
 The two-tone accent reads `--kti-accent`; the solid-tint fill reads `--kti-tint`. Static files are in `packages/static/svg/trading/<variant>/<name>.svg`. The trading icons were drawn with the Kubai Line skill (Kubai Icons License §2: the icons are ours); its engine is only used at build time and is not part of this repo.
 
+## Company marks
+
+`@katana-icons/company` draws a round badge for any listed company that has no logo you can use. The industry picks the object (88 of them: chip, bottle, turbine, pill, ship …), and the ticker picks the colours, the ground and the accent, so the same company always gets the same badge and neighbours in a list look different.
+
+```js
+import { companyMark } from '@katana-icons/company'
+
+companyMark({ code: '600519', venue: 'XSHG', name: '贵州茅台', industry: '酒、饮料和精制茶制造业' })   // SVG string
+companyMark({ code: 'NVDA', venue: 'XNAS', industry: '半导体产品' }, { size: 40, animated: true })       // moves, also inside <img>
+```
+
+`industry` takes the Chinese names of the CSRC and GICS classifications. With `COMPANY_CSS` on the page and `data-kti-hover` on a parent, the badge moves once on hover instead. The objects are original drawings of an industry; none of them traces or imitates a company's trademark. Rules in `docs/company.md`, check with `node scripts/company-check.mjs`.
+
 ## Pixel effects
 
 `@katana-icons/fx` plays a short pixel animation for the moments that deserve a glance. It is built on [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, vendored at 0.3.1): 10 effects that need no character, recolored with KATANA ramps (`PALETTES`: shu, ink, gold, up, down).

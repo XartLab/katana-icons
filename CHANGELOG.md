@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.10.0] - 2026-12-31
+
+### Added
+
+- **Company marks.** `@katana-icons/company` draws an original round badge for any listed company from its ticker and industry, for lists where no usable logo exists. There are 88 industry objects, readable at 16 px, and each can move: wheels turn, flames grow, trucks drive. It is plain JavaScript that returns an SVG string and needs no dependency
+
 ## [0.9.0] - 2026-11-26
 
 ### Added
